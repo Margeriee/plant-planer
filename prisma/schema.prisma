@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Location {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+
+  plants      Plant[]
+}
+
+model Plant {
+  id         Int      @id @default(autoincrement())
+  name       String
+  species    String?
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  locationId Int?
+  location   Location?  @relation(fields: [locationId], references: [id])
+
+  photos     PlantPhoto[]
+}
+
+model PlantPhoto {
+  id        Int      @id @default(autoincrement())
+  filename  String
+  isMain    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  plantId   Int
+  plant     Plant    @relation(fields: [plantId], references: [id], onDelete: Cascade)
+}
