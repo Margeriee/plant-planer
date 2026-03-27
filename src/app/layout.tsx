@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "Plant Manager",
@@ -13,7 +14,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pl">
-      <body>{children}</body>
+      <body className="bg-stone-100 text-stone-900 antialiased">
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }
